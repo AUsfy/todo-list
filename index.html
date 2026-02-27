@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Todo List — Simple React (no-build)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <h1>Ma Todo List</h1>
+    <div id="root"></div>
+    <footer class="footer">Made with ❤️ — simple React app (no build). Saved in localStorage.</footer>
+  </main>
+
+  <!-- React from CDN + Babel for JSX (no build) -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+
+  <script type="text/babel" src="app.js"></script>
+</body>
+</html>
