@@ -35,20 +35,24 @@ function App(){
 
       <div className="controls">
         <div className="small">Filtrer :</div>
-        <button className="btn" onClick={()=>setFilter('all')}>Toutes</button>
-        <button className="btn" onClick={()=>setFilter('active')}>Actives</button>
-        <button className="btn" onClick={()=>setFilter('done')}>Terminées</button>
+        <button className={"btn " + (filter==='all' ? '' : 'secondary')} onClick={()=>setFilter('all')}>Toutes</button>
+        <button className={"btn " + (filter==='active' ? '' : 'secondary')} onClick={()=>setFilter('active')}>Actives</button>
+        <button className={"btn " + (filter==='done' ? '' : 'secondary')} onClick={()=>setFilter('done')}>Terminées</button>
 
         <div style={{flex:1}} />
-        <button className="btn" onClick={clearDone}>Supprimer terminées</button>
+        <button className="btn secondary" onClick={clearDone}>Supprimer terminées</button>
       </div>
 
       <div className="list">
-        {visible.map((it, idx)=> (
+        {visible.length===0 ? (
+          <div className="small">Aucune tâche pour ce filtre — ajoute-en une !</div>
+        ) : visible.map((it, idx)=> (
           <div key={it.id} className={"item " + (it.done? 'done':'')}>
-            <input type="checkbox" checked={it.done} onChange={()=>toggle(it.id)} />
+            <label className="checkbox"><input type="checkbox" checked={it.done} onChange={()=>toggle(it.id)} /></label>
             <div className="text" contentEditable suppressContentEditableWarning onBlur={e=>edit(it.id, e.target.textContent)}>{it.text}</div>
-            <button className="btn" onClick={()=>remove(it.id)}>Suppr</button>
+            <div className="actions">
+              <button className="btn secondary" onClick={()=>remove(it.id)}>Suppr</button>
+            </div>
           </div>
         ))}
       </div>

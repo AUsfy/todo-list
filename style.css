@@ -1,15 +1,59 @@
-:root{--bg:#0b1221;--card:#0f1724;--accent:#00d1ff;--muted:#94a3b8}
-*{box-sizing:border-box}html,body{height:100%}body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:linear-gradient(180deg,#041022 0%, #07112a 60%);color:#e6eef6;display:flex;align-items:center;justify-content:center}
-.app{width:720px;max-width:94%;padding:24px}
-h1{margin:0 0 16px 0;color:var(--accent)}
-.card{background:linear-gradient(180deg,#081424,#071026);padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03)}
-.row{display:flex;gap:8px}
-.input{flex:1;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
-.btn{background:var(--accent);border:none;padding:8px 12px;border-radius:8px;color:#042028;font-weight:700;cursor:pointer}
-.list{margin-top:12px}
-.item{display:flex;align-items:center;gap:8px;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.02);margin-bottom:8px}
-.item.done{opacity:0.6;text-decoration:line-through}
-.item .text{flex:1}
-.footer{margin-top:14px;color:rgba(255,255,255,0.35);font-size:13px;text-align:center}
-.controls{display:flex;gap:8px;align-items:center;margin-top:8px}
+:root{--bg:#0b1221;--card:#0f1724;--accent:#00d1ff;--accent-2:#00b8e6;--muted:#94a3b8;--glass:rgba(255,255,255,0.03)}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:linear-gradient(180deg,#041022 0%, #07112a 60%);color:#e6eef6;display:flex;align-items:center;justify-content:center}
+
+.app{width:720px;max-width:96%;padding:20px}
+h1{margin:0 0 14px 0;color:var(--accent);font-size:28px}
+
+.card{background:linear-gradient(180deg,#081424,#071026);padding:14px;border-radius:12px;border:1px solid var(--glass);box-shadow:0 6px 18px rgba(0,0,0,0.35)}
+
+.row{display:flex;gap:10px}
+.input{flex:1;padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:rgba(255,255,255,0.01);color:inherit;font-size:16px}
+.input:focus{outline:none;box-shadow:0 4px 14px rgba(0,209,255,0.06);border-color:var(--accent-2)}
+
+.btn{background:linear-gradient(180deg,var(--accent),var(--accent-2));border:none;padding:10px 14px;border-radius:10px;color:#042028;font-weight:700;cursor:pointer;box-shadow:0 6px 10px rgba(3,168,192,0.12)}
+.btn.secondary{background:transparent;color:var(--muted);border:1px solid rgba(255,255,255,0.03);box-shadow:none}
+
+.list{margin-top:14px}
+.item{display:flex;align-items:center;gap:12px;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.02);margin-bottom:10px;background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent)}
+.item.done{opacity:0.65;text-decoration:line-through}
+.item .text{flex:1;font-size:16px}
+.item .text[contenteditable]{min-height:20px}
+.item .actions{display:flex;gap:8px}
+
+.checkbox{width:22px;height:22px;border-radius:6px;border:1px solid rgba(255,255,255,0.12);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.checkbox input{width:18px;height:18px}
+
+.footer{margin-top:16px;color:rgba(255,255,255,0.35);font-size:13px;text-align:center}
+.controls{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
 .small{font-size:13px;color:var(--muted)}
+
+/* Mobile-friendly adjustments */
+@media (max-width:720px){
+  .app{padding:16px}
+  h1{font-size:22px}
+  .row{flex-direction:column}
+  .input{font-size:18px;padding:14px}
+  .btn{width:100%;padding:12px;border-radius:12px}
+  .controls{gap:6px}
+  .controls .btn{flex:1}
+  .list{margin-top:12px}
+  .item{padding:12px;gap:10px}
+  .item .text{font-size:17px}
+}
+
+/* smaller phones */
+@media (max-width:420px){
+  .app{padding:12px}
+  h1{font-size:20px}
+  .input{padding:12px;font-size:16px}
+  .btn{padding:10px;font-size:15px}
+  .item .text{font-size:15px}
+}
+
+/* Accessibility: focus states */
+.btn:focus, .checkbox:focus, .input:focus{outline:2px solid rgba(0,209,255,0.12)}
+
+/* Make contentEditable look nicer on mobile */
+.item .text:focus{outline:none;box-shadow:inset 0 0 0 2px rgba(255,255,255,0.01);border-radius:6px}
